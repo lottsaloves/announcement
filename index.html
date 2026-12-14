@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3e9">
+<title>Lottsalove Announcement</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; background:#e8eee4; }
+  body { min-height:100svh; display:flex; justify-content:center; align-items:flex-start; }
+  .stage {
+    position:relative; width:min(100vw, 50vh); aspect-ratio:1 / 2;
+    overflow:hidden; background:#eef3e9; flex:none;
+  }
+  .screen { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; display:block; }
+  .search-form { position:absolute; left:10%; top:61.05%; width:80%; height:4.9%; margin:0; }
+  .search-input {
+    display:block; width:100%; height:100%; border:0; outline:0; background:transparent;
+    color:#42583d; text-align:center; font:italic 20px Georgia,serif;
+    letter-spacing:.02em; padding:0 12%; border-radius:30px;
+  }
+  .search-input:focus { background:rgba(255,255,255,.12); }
+  .search-input::placeholder { color:transparent; }
+  .member-photo {
+    position:absolute; left:15.3%; top:25.8%; width:69.4%; height:47.4%;
+    border:0; padding:0; background:transparent; cursor:zoom-in; overflow:hidden;
+    border-radius:3%;
+  }
+  .member-photo img {
+    width:100%; height:100%; object-fit:contain; object-position:center; display:block;
+  }
+  /* The Download Here label is already part of welcome.webp.
+     This transparent hit area makes that existing artwork clickable without drawing a second button. */
+  .download-hit {
+    position:absolute; right:6.2%; top:3.0%; width:25%; height:5.2%;
+    display:block; background:transparent; border:0; padding:0; cursor:pointer;
+    color:transparent; font-size:0;
+  }
+  .modal {
+    position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center;
+    padding:20px; background:rgba(18,25,18,.88);
+  }
+  .modal.open { display:flex; }
+  .modal img { max-width:min(94vw, 720px); max-height:88svh; object-fit:contain; }
+  .close {
+    position:fixed; top:14px; right:16px; border:1px solid #fff9; border-radius:50%;
+    width:42px; height:42px; color:white; background:#233022; font-size:24px; cursor:pointer;
+  }
+  @media (min-aspect-ratio: 1/2) { .stage { width:min(100vw, 50vh); } }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lottsalove">
+<meta property="og:title" content="Lottsalove Announcement">
+<meta property="og:description" content="Among the many lovely souls who crossed our garden, a few have been chosen to begin their blooming journey with Lottsalove.">
+<meta property="og:url" content="https://lottsaloves.github.io/lottsalove/">
+<meta property="og:image" content="https://lottsaloves.github.io/lottsalove/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Lottsalove Announcement cover">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lottsalove Announcement">
+<meta name="twitter:description" content="Among the many lovely souls who crossed our garden, a few have been chosen to begin their blooming journey with Lottsalove.">
+<meta name="twitter:image" content="https://lottsaloves.github.io/lottsalove/preview.jpg">
+
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Lottsalove announcement">
+  <img class="screen" id="screen" src="assets/front.webp" alt="Search your name">
+  <form class="search-form" id="searchForm" autocomplete="off">
+    <input class="search-input" id="nameInput" aria-label="Search your name and press Enter"
+      placeholder="Search your name" spellcheck="false" autocapitalize="off">
+  </form>
+</main>
+<div class="modal" id="photoModal" role="dialog" aria-modal="true" aria-label="Full member announcement">
+  <button class="close" id="closeModal" aria-label="Close">×</button>
+  <img id="fullPhoto" alt="Full member announcement">
+</div>
+<script>
+(() => {
+  const MEMBERS = [{"name": "aeliezera", "file": "aeliezera.webp"}, {"name": "airedya", "file": "airedya.webp"}, {"name": "amelora", "file": "amelora.webp"}, {"name": "aurestya", "file": "aurestya.webp"}, {"name": "ayla", "file": "ayla.webp"}, {"name": "azella", "file": "azella.webp"}, {"name": "bearrieslyn", "file": "bearrieslyn.webp"}, {"name": "chaobao", "file": "chaobao.webp"}, {"name": "darla", "file": "darla.webp"}, {"name": "eshania", "file": "eshania.webp"}, {"name": "felisa", "file": "felisa.webp"}, {"name": "gabrielle", "file": "gabrielle.webp"}, {"name": "griselda", "file": "griselda.webp"}, {"name": "haeryn", "file": "haeryn.webp"}, {"name": "ireille", "file": "ireille.webp"}, {"name": "jeaney", "file": "jeaney.webp"}, {"name": "jeasharine", "file": "jeasharine.webp"}, {"name": "kathyeis", "file": "kathyeis.webp"}, {"name": "kaylina", "file": "kaylina.webp"}, {"name": "keylasa", "file": "keylasa.webp"}, {"name": "lilianna", "file": "lilianna.webp"}, {"name": "linlin", "file": "linlin.webp"}, {"name": "maiko", "file": "maiko.webp"}, {"name": "marayu", "file": "marayu.webp"}, {"name": "mecci", "file": "mecci.webp"}, {"name": "misaa", "file": "misaa.webp"}, {"name": "miyuraichi", "file": "miyuraichi.webp"}, {"name": "moyi", "file": "moyi.webp"}, {"name": "myschie", "file": "myschie.webp"}, {"name": "narayu", "file": "narayu.webp"}, {"name": "nashalla", "file": "nashalla.webp"}, {"name": "natseia", "file": "natseia.webp"}, {"name": "neyra", "file": "neyra.webp"}, {"name": "nirwana", "file": "nirwana.webp"}, {"name": "noureen", "file": "noureen.webp"}, {"name": "pitaloka", "file": "pitaloka.webp"}, {"name": "raisyce", "file": "raisyce.webp"}, {"name": "razea", "file": "razea.webp"}, {"name": "rivleyasa", "file": "rivleyasa.webp"}, {"name": "rosaline", "file": "rosaline.webp"}, {"name": "ruby", "file": "ruby.webp"}, {"name": "sabiyu", "file": "sabiyu.webp"}, {"name": "seravienne", "file": "seravienne.webp"}, {"name": "syera", "file": "syera.webp"}, {"name": "sylthearine", "file": "sylthearine.webp"}, {"name": "thalya", "file": "thalya.webp"}, {"name": "wispie", "file": "wispie.webp"}, {"name": "ysoldebitha", "file": "ysoldebitha.webp"}, {"name": "yumei", "file": "yumei.webp"}, {"name": "yuzehibie", "file": "yuzehibie.webp"}, {"name": "yvessaire", "file": "yvessaire.webp"}];
+  const stage = document.getElementById('stage');
+  const screen = document.getElementById('screen');
+  const form = document.getElementById('searchForm');
+  const input = document.getElementById('nameInput');
+  const modal = document.getElementById('photoModal');
+  const fullPhoto = document.getElementById('fullPhoto');
+
+  // Ignore case, accents/diacritics, and surrounding or repeated spaces.
+  function normalizeName(value) {
+    return value.trim()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLocaleLowerCase()
+      .replace(/\s+/g, '');
+  }
+
+  function clearResult() {
+    stage.querySelectorAll('.member-photo, .download-hit').forEach(el => el.remove());
+    modal.classList.remove('open');
+    fullPhoto.removeAttribute('src');
+  }
+
+  function showNotFound() {
+    clearResult();
+    form.remove();
+    screen.src = "assets/we're%20sorry.webp";
+    screen.alt = "We're sorry";
+  }
+
+  function showMember(fileName) {
+    clearResult();
+    form.remove();
+    screen.src = 'assets/welcome.webp';
+    screen.alt = 'Lottsalove member announcement';
+
+    const download = document.createElement('a');
+    download.className = 'download-hit';
+    download.href = 'assets/' + encodeURIComponent(fileName);
+    download.download = fileName;
+    download.setAttribute('aria-label', 'Download member announcement');
+    stage.appendChild(download);
+
+    const photoButton = document.createElement('button');
+    photoButton.className = 'member-photo';
+    photoButton.type = 'button';
+    photoButton.setAttribute('aria-label', 'Open full member announcement');
+    const photo = document.createElement('img');
+    photo.src = 'assets/' + encodeURIComponent(fileName);
+    photo.alt = 'Member announcement';
+    photoButton.appendChild(photo);
+    photoButton.addEventListener('click', () => {
+      fullPhoto.src = 'assets/' + encodeURIComponent(fileName);
+      modal.classList.add('open');
+    });
+    stage.appendChild(photoButton);
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const searched = normalizeName(input.value);
+    if (!searched) return;
+    const member = MEMBERS.find(item => normalizeName(item.name) === searched);
+    if (member) showMember(member.file);
+    else showNotFound();
+  });
+
+  document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.classList.remove('open');
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') modal.classList.remove('open');
+  });
+})();
+</script>
+</body>
+</html>
