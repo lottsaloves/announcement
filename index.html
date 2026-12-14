@@ -67,7 +67,7 @@
 </head>
 <body>
 <main class="stage" id="stage" aria-label="Lottsalove announcement">
-  <img class="screen" id="screen" src="assets/front.webp" alt="Search your name">
+  <img class="screen" id="screen" src="./front.webp" alt="Search your name">
   <form class="search-form" id="searchForm" autocomplete="off">
     <input class="search-input" id="nameInput" aria-label="Search your name and press Enter"
       placeholder="Search your name" spellcheck="false" autocapitalize="off">
@@ -112,12 +112,12 @@
   function showMember(fileName) {
     clearResult();
     form.remove();
-    screen.src = 'assets/welcome.webp';
+    screen.src = './welcome.webp';
     screen.alt = 'Lottsalove member announcement';
 
     const download = document.createElement('a');
     download.className = 'download-hit';
-    download.href = 'assets/' + encodeURIComponent(fileName);
+    download.href = './' + encodeURIComponent(fileName);
     download.download = fileName;
     download.setAttribute('aria-label', 'Download member announcement');
     stage.appendChild(download);
@@ -127,11 +127,11 @@
     photoButton.type = 'button';
     photoButton.setAttribute('aria-label', 'Open full member announcement');
     const photo = document.createElement('img');
-    photo.src = 'assets/' + encodeURIComponent(fileName);
+    photo.src = './' + encodeURIComponent(fileName);
     photo.alt = 'Member announcement';
     photoButton.appendChild(photo);
     photoButton.addEventListener('click', () => {
-      fullPhoto.src = 'assets/' + encodeURIComponent(fileName);
+      fullPhoto.src = './' + encodeURIComponent(fileName);
       modal.classList.add('open');
     });
     stage.appendChild(photoButton);
